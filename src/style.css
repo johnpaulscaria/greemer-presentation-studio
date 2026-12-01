@@ -6,3 +6,13 @@
 @media(max-width:900px){.canvas{width:min(100%,calc((100dvh - 230px)*1.7777778))}}
 @media(max-width:680px){.canvas{width:min(100%,calc((100dvh - 275px)*1.7777778))}}
 @media(orientation:landscape) and (max-height:600px){.canvas{width:min(100%,calc((100dvh - 175px)*1.7777778))}}
+
+
+/* Explicit insertion marker makes the destination obvious while reordering. */
+.thumb{position:relative}
+.thumb.drop-before::before,.thumb.drop-after::after{content:"";position:absolute;left:2px;right:2px;height:4px;background:#b18b43;border-radius:4px;z-index:5;box-shadow:0 0 0 2px #fff,0 2px 7px #173a3150;pointer-events:none}
+.thumb.drop-before::before{top:-7px}
+.thumb.drop-after::after{bottom:-7px}
+.thumb.dragging{opacity:.32;transform:scale(.98);background:#e1e6df}
+.thumb.drop-before,.thumb.drop-after{background:#e7ece6}
+@media(hover:none){.order button{padding:7px}.order svg{width:16px;height:16px}}
