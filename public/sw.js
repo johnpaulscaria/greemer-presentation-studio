@@ -1,4 +1,4 @@
-const CACHE='greemer-studio-v2';
+const CACHE='greemer-studio-v3';
 const SHELL=['./','./index.html','./manifest.webmanifest'];
 
 self.addEventListener('install',event=>{
@@ -21,17 +21,23 @@ self.addEventListener('activate',event=>{
 });
 
 self.addEventListener('fetch',event=>{
-  if(event.request.method!=='GET') return;
-  event.respondWith(
-    caches.match(event.request).then(cached=>{
-      if(cached) return cached;
-      return fetch(event.request).then(response=>{
-        if(response.ok){
-          const copy=response.clone();
-          caches.open(CACHE).then(cache=>cache.put(event.request,copy));
-        }
+  const request=event.request;
+  if(request.method!=='GET' || new URL(request.url).origin!==self.location.origin) return;
+
+  if(request.mode==='navigate'){
+    event.respondWith(
+      fetch(request).then(response=>{
+        if(response.ok) caches.open(CACHE).then(cache=>cache.put('./index.html',response.clone()));
         return response;
-      }).catch(()=>caches.match('./index.html'));
-    })
+      }).catch(()=>caches.match('./index.html'))
+    );
+    return;
+  }
+
+  event.respondWith(
+    fetch(request).then(response=>{
+      if(response.ok) caches.open(CACHE).then(cache=>cache.put(request,response.clone()));
+      return response;
+    }).catch(()=>caches.match(request).then(cached=>cached || new Response('Offline resource unavailable',{status:503,statusText:'Offline'})))
   );
 });
