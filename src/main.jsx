@@ -2,7 +2,8 @@ import React, {useEffect, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {ChevronLeft,ChevronRight,Play,Grid3X3,Plus,Copy,Trash2,Upload,Save,RotateCcw,MoveUp,MoveDown,PanelLeftClose,PanelLeftOpen,WifiOff,Check,Edit3} from 'lucide-react';
 import './style.css';
-const initialSlides=Array.from({length:14},(_,i)=>({id:`slide-${i+1}`,image:`./slides/slide-${String(i+1).padStart(2,'0')}.png`,name:`Original slide ${i+1}`,original:true}));
+const slideImages=["d9095c6d-7620-41b8-9d1e-a849eba7162c.jpg","b347b37c-e917-4e4b-9425-db5cf8cfd053.jpg","75f9bd66-8306-4b8a-9b01-6ed1e2768919.jpg","d3ef230b-45cf-4616-9bbf-b79054328c43.jpg","97d9eb57-4125-4da5-81b2-58ef2742fb7a.jpg","64b51a12-a8d8-4580-b828-988cd7a889cc.jpg","e1ca4331-172b-4acb-bfa6-945cbf45a6e5.jpg","f0246b59-719e-4adb-9c1c-2c7c9fadc35e.png","c4dd4265-f35c-409c-8463-f2240b73957c.jpg","682ec78e-49ce-4ed7-8db6-e30b8550b486.jpg","9e6a6487-71ee-4c1b-b060-0b875a9e142d.jpg","7c5ef5e9-aee2-47a0-9ff2-b5852944e893.jpg","f813d82c-8109-47d4-bbe9-edcf30988286.jpg","0fa5143c-95ae-4364-84cf-5fa35c6811a5.jpg"];
+const initialSlides=slideImages.map((image,i)=>({id:`slide-${i+1}`,image:`./slides/${image}`,name:`Original slide ${i+1}`,original:true}));
 const STORE='greemer-studio-v1';
 function App(){
  const [slides,setSlides]=useState(initialSlides),[active,setActive]=useState(0),[showSidebar,setShowSidebar]=useState(true),[present,setPresent]=useState(false),[editing,setEditing]=useState(false),[slideName,setSlideName]=useState(''),[saved,setSaved]=useState(false),[fileName,setFileName]=useState('Greemer visual aid');
