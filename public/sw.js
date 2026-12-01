@@ -1,4 +1,4 @@
-const CACHE='greemer-studio-v4';
+const CACHE='greemer-studio-v5';
 const SHELL=['./','./index.html','./manifest.webmanifest'];
 const SLIDES=[
  './slides/d9095c6d-7620-41b8-9d1e-a849eba7162c.jpg',
@@ -17,10 +17,24 @@ const SLIDES=[
  './slides/0fa5143c-95ae-4364-84cf-5fa35c6811a5.jpg'
 ];
 
+async function store(cache,url){
+ try{
+  const response=await fetch(url,{cache:'reload'});
+  if(response.ok) await cache.put(url,response.clone());
+ }catch{}
+}
+
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
-  await cache.addAll([...SHELL,...SLIDES]);
+  const base=await fetch('./index.html',{cache:'reload'});
+  if(!base.ok) throw new Error('Unable to download app shell');
+  const html=await base.clone().text();
+  await cache.put('./index.html',base.clone());
+  await cache.put('./',new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8'}}));
+  await store(cache,'./manifest.webmanifest');
+  const assets=[...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)].map(m=>m[1]);
+  await Promise.all([...new Set([...assets,...SLIDES])].map(url=>store(cache,url)));
   await self.skipWaiting();
  })());
 });
@@ -36,26 +50,27 @@ self.addEventListener('activate',event=>{
 self.addEventListener('fetch',event=>{
  const req=event.request;
  if(req.method!=='GET'||new URL(req.url).origin!==self.location.origin)return;
- const url=new URL(req.url);
  if(req.mode==='navigate'){
   event.respondWith((async()=>{
    try{
     const response=await fetch(req);
-    if(response.ok){const cache=await caches.open(CACHE);await cache.put('./index.html',response.clone());}
-    return response;
-   }catch{return (await caches.match('./index.html'))||Response.error();}
+    if(response.ok){
+     const cache=await caches.open(CACHE);
+     await cache.put('./index.html',response.clone());
+     return response;
+    }
+   }catch{}
+   return (await caches.match(req))||(await caches.match('./'))||(await caches.match('./index.html'))||Response.error();
   })());
   return;
  }
  event.respondWith((async()=>{
-  const cached=await caches.match(req);
-  if(cached){
-   fetch(req).then(async response=>{if(response.ok)(await caches.open(CACHE)).put(req,response.clone());}).catch(()=>{});
-   return cached;
-  }
+  const cache=await caches.open(CACHE);
+  const cached=await cache.match(req);
+  if(cached)return cached;
   try{
    const response=await fetch(req);
-   if(response.ok)(await caches.open(CACHE)).put(req,response.clone());
+   if(response.ok)await cache.put(req,response.clone());
    return response;
   }catch{return new Response('Offline resource unavailable',{status:503,statusText:'Offline'});}
  })());
