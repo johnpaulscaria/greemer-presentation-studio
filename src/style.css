@@ -16,3 +16,26 @@
 .thumb.dragging{opacity:.32;transform:scale(.98);background:#e1e6df}
 .thumb.drop-before,.thumb.drop-after{background:#e7ece6}
 @media(hover:none){.order button{padding:7px}.order svg{width:16px;height:16px}}
+
+
+/* Tablet-first, PowerPoint-like editing proportions. */
+.thumbimg{pointer-events:auto}
+.draghandle{width:30px;height:30px;align-items:center;justify-content:center;right:3px;top:3px;touch-action:none;cursor:grab;z-index:3}
+.draghandle:active{cursor:grabbing;background:#c0a064;color:#173a31}
+@media(min-width:681px) and (max-width:1100px){
+ .sidebar{width:190px;padding:12px 9px}
+ .thumbs{gap:8px}
+ .thumb{padding:5px}
+ .thumbfoot{font-size:10px}
+ .canvasarea{align-items:center;padding:18px;overflow:auto}
+ .canvas{width:min(100%,calc((100dvh - 190px)*1.7777778),1100px);margin:auto;gap:10px}
+ .slideframe{width:100%;aspect-ratio:16/9}
+ .toolbar{padding:7px 14px;gap:10px}
+ .tools .btn{padding:7px 9px}
+}
+@media(max-width:680px){
+ .sidebar{width:154px}
+ .draghandle{width:34px;height:34px}
+ .canvasarea{align-items:center}
+ .canvas{width:min(100%,calc((100dvh - 250px)*1.7777778));margin:auto}
+}
