@@ -1,0 +1,1 @@
+Add the 14 original slide renders here as slide-01.png through slide-14.png. Copy them from the public/slides folder inside the Greemer-Presentation-Studio.zip project archive. Do not recreate or alter the supplied pharmaceutical slide artwork.
