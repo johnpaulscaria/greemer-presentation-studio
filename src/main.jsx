@@ -45,4 +45,4 @@ function App(){
  </div>}
 createRoot(document.getElementById('root')).render(<App/>);
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){/* Browser exit is handled without changing saved slides. */}});
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(error=>console.error('Greemer offline setup failed:',error));}
